@@ -1,0 +1,12 @@
+[
+  {
+    "source_ip": "192.168.137.10",
+    "target_ip": "93.184.216.34",
+    "protocol": "TCP"
+  },
+  {
+    "source_ip": "192.168.137.25",
+    "target_ip": "192.168.137.1",
+    "protocol": "TCP"
+  }
+]

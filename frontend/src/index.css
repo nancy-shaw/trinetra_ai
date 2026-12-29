@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --color-base: #0b1220;
+  --color-side: #080e1a;
+  --color-panel: #151f2e;
+  --color-line: #243146;
+  --color-ink: #e6edf5;
+  --color-muted: #8b9bb0;
+  --color-safe: #34a77b;
+  --color-warn: #d99a2b;
+  --color-danger: #df5b57;
+  --color-info: #3b82f6;
+  --color-cyan: #22d3ee;
+}
+
+@layer base {
+  :root { color-scheme: dark; scrollbar-color: #2e3d55 transparent; }
+  body { @apply bg-base text-ink font-sans text-sm tabular-nums antialiased; }
+  button, select, input, textarea { @apply rounded-md; }
+  button, select, a { @apply transition-colors; }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+  th { @apply text-xs font-medium text-muted px-4 py-3 text-left; }
+  td { @apply px-4 py-3 align-middle; }
+  tbody tr { @apply border-t border-line hover:bg-white/[0.03]; }
+}
+
+@layer base {
+  select:hover, input:hover, textarea:hover { border-color: #3b82f6; }
+  button:disabled { cursor: not-allowed; }
+}

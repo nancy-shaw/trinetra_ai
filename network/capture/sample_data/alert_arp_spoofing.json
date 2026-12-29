@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-28T13:55:14Z",
+  "device_mac": "08:00:27:aa:bb:cc",
+  "type": "arp_spoofing",
+  "severity": "high",
+  "target_ip": "192.168.137.1",
+  "evidence": "Device 08:00:27:aa:bb:cc claimed gateway IP 192.168.137.1, which belongs to 3c:22:fb:00:00:01.",
+  "mitre_id": "T1557.002"
+}

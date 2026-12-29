@@ -1,0 +1,62 @@
+# Network and Data Capture Configuration (TRINETRA)
+# Edit this single file to match your laptop hotspot / test network.
+# API_URL is read from the environment variable API_URL (default: http://127.0.0.1:8000).
+
+# Backend API contract mode:
+#   "trinetra" -> Vidhi's TRINETRA backend (POST /api/ingest/devices, /connections, /alerts)
+#   "legacy"   -> Compact standalone contract (POST /devices, /traffic, /alerts)
+api_mode: "trinetra"
+
+# Network interface to sniff/scan.
+# Examples:
+#   Windows hotspot: "Local Area Connection* 10" or "Wi-Fi" (find with `python -m capture interfaces`)
+#   Linux hotspot:   "wlan0" or "wlp2s0" or "ap0"
+#   macOS:           "en0" or "bridge100"
+#   Local VM test:   "lo" or "enp0s3"
+interface: "auto"
+
+# Only scan this test subnet during device discovery (never scan networks you don't own!).
+# Common hotspot defaults:
+#   Windows Mobile Hotspot: 192.168.137.0/24 (gateway 192.168.137.1)
+#   Linux nmcli hotspot:    10.42.0.0/24     (gateway 10.42.0.1)
+#   macOS Internet Sharing: 192.168.2.0/24   (gateway 192.168.2.1)
+subnet: "192.168.137.0/24"
+
+# Gateway (your hotspot laptop) IP and optional known MAC.
+# Leave gateway_mac empty ("") to auto-learn it from the interface / first ARP packet.
+gateway_ip: "192.168.137.1"
+gateway_mac: ""
+
+# Inventory of known test devices you own (lowercase colon-separated MACs).
+# IMPORTANT: Being listed here is for labeling/visibility ONLY.
+# Trusting a device NEVER disables ARP spoofing or port scan checks!
+trusted_devices: []
+  # Example:
+  # - mac: "aa:bb:cc:dd:ee:01"
+  #   name: "Tushita's Phone"
+  # - mac: "aa:bb:cc:dd:ee:02"
+  #   name: "Teammate Laptop"
+
+# Detection & runtime thresholds
+thresholds:
+  # Port scan rule: alert when one source probes >= N distinct ports on one target within window seconds.
+  port_scan_ports: 20
+  port_scan_window_seconds: 10
+
+  # Do not repeat the same alert (same type + offending MAC + target IP) more often than this.
+  alert_cooldown_seconds: 10
+
+  # Traffic summary window (seconds). No message contents are captured or sent.
+  traffic_window_seconds: 5
+
+  # How often to run ARP device discovery (seconds) in live mode. Set 0 to run once at startup.
+  scan_interval_seconds: 30
+
+  # Bounded retry buffer when the backend API is unreachable.
+  api_buffer_size: 1000
+  api_timeout_seconds: 3
+  api_retry_interval_seconds: 5
+
+# Optional: path where live mode also saves raw packets as a backup recording (.pcap).
+# Set to "" to disable automatic recording.
+live_backup_pcap: "recordings/live_backup.pcap"

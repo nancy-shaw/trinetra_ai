@@ -1,0 +1,24 @@
+[
+  {
+    "timestamp": "2026-12-28T13:55:05Z",
+    "src_mac": "a4:83:e7:11:22:33",
+    "src_ip": "192.168.137.10",
+    "dst_ip": "93.184.216.34",
+    "dst_port": 443,
+    "protocol": "TCP",
+    "packets": 18,
+    "bytes": 12460,
+    "syn_count": 2
+  },
+  {
+    "timestamp": "2026-12-28T13:55:05Z",
+    "src_mac": "a4:83:e7:11:22:33",
+    "src_ip": "192.168.137.10",
+    "dst_ip": "192.168.137.1",
+    "dst_port": null,
+    "protocol": "ICMP",
+    "packets": 2,
+    "bytes": 196,
+    "syn_count": 0
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-28T13:55:10Z",
+  "device_mac": "08:00:27:aa:bb:cc",
+  "type": "port_scan",
+  "severity": "medium",
+  "target_ip": "192.168.137.1",
+  "evidence": "Device 08:00:27:aa:bb:cc (192.168.137.25) probed 20 distinct ports on 192.168.137.1 within 10 seconds (sample ports: 21, 22, 23, 25, 53, 80).",
+  "mitre_id": "T1046"
+}
