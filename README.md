@@ -9,9 +9,7 @@ It combines rule-based detection, machine learning and a centralised web dashboa
 
 ## Live Demo
 
-- **Frontend:** https://trinetraai-jmtn.onrender.com
-- **Backend API:** https://trinetra-backend-aq0w.onrender.com
-- **API Health:** https://trinetra-backend-aq0w.onrender.com/api/health
+- **Link**: https://trinetra-nids.cloud.run/
 
 ## Key Features
 
